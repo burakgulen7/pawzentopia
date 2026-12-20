@@ -4,7 +4,7 @@ import { getPosts, postPath } from '../lib/blog';
 
 export const GET: APIRoute = async ({ site }) => {
   const abs = (p: string) => new URL(url(p), site).href;
-  const pages: PageKey[] = ['home', ...serviceKeys.map((k) => `service:${k}` as const), 'blog', 'legal'];
+  const pages: PageKey[] = ['home', ...serviceKeys.map((k) => `service:${k}` as const), 'blog', 'preBooking', 'legal'];
   const entries = pages.flatMap((page) =>
     languages.map((l) => {
       const alternates = languages

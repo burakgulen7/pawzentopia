@@ -53,13 +53,17 @@ Yayından kaldırmak için **Brouillon** kutusunu tekrar işaretleyip kaydedin.
 
 ## 6. Fiyatları değiştirme
 
-Soldan **Tarifs** bölümünü açın. Fiyatlar 4 gruba ayrılmıştır: **1. Éducation**, **2. Pension & crèche**,
-**3. Dog sitting & cat sitting**, **4. Cas d’urgence**.
+Soldan **Tarifs** bölümünü açın. Fiyatlar 5 gruba ayrılmıştır: **1. Éducation**, **2. Pension & crèche**,
+**3. Toilettage**, **4. Visites à domicile**, **5. Cas d’urgence**.
 
 - Bir satırın fiyatını değiştirmek için **Prix (€)** kutusundaki rakamı değiştirin. Fiyat bir aralıksa
   (ör. 50–60 €) küçük rakam **Prix (€)**, büyük rakam **Prix maximum** kutusuna yazılır; tek fiyatsa
   **Prix maximum** boş kalır.
-- **Unité**: fiyatın yanında "/ jour" veya "/ passage" yazıp yazmayacağını seçer.
+- **Prix (€)** boş bırakılırsa sitede "Sur devis" (fiyat teklifi), **0** yazılırsa "Gratuit" (ücretsiz) görünür.
+- **Afficher « dès … »** işaretliyse fiyatın önüne "dès" (…'dan başlayan) eklenir.
+- **Unité**: fiyatın yanında "/ jour", "/ passage" veya "/ heure" yazıp yazmayacağını seçer.
+- Pension grubunda ayrıca **Journée d’essai** (deneme günü indirimi, €), **Pack crèche** (gün sayısı ve % indirim)
+  ve ziyaret grubunda **Supplément distance** (km ve €) kutuları vardır; deneme günü fiyat aralığı otomatik hesaplanır.
 - Her metnin üç kutusu vardır: **français**, **anglais**, **turc**. Bir metni değiştirirseniz üç dilde de güncelleyin.
 - **Code interne** kutularına dokunmayın.
 - **Save** → 2–3 dakika sonra fiyatlar 3 dilde birden, fiyat bölümünde ve hizmet kartlarının açıklamalarında

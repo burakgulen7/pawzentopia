@@ -65,3 +65,6 @@ export const location = {
   /** Google Business Profile on Google Maps (reviews, photos). */
   profileUrl: 'https://maps.google.com/?cid=8526896004295926302',
 };
+
+/** Reopening banner at the top of every page. Set `enabled: false` when Marianna asks to remove it. */
+export const announcement = { enabled: true };

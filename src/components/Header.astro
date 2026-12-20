@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import LangSwitcher from './LangSwitcher.astro';
 import mark from '../assets/brand/logo-mark.png';
-import { socials, whatsappUrl } from '../config/site';
+import { socials } from '../config/site';
 import { getLanguage, pagePath, url, type Lang, type PageKey } from '../i18n';
 
 interface Props {
@@ -13,11 +13,12 @@ interface Props {
 const { lang, page } = Astro.props;
 const t = getLanguage(lang).dict;
 const home = page === 'home' ? '' : url(pagePath('home', lang));
-const wa = whatsappUrl(t.contact.whatsappMessage);
+// New clients start with the pre-booking questionnaire (it then opens WhatsApp).
+const form = url(pagePath('preBooking', lang));
 const links = [
   { href: `${home}#services`, label: t.nav.services },
   { href: `${home}#tarifs`, label: t.nav.prices },
-  { href: `${home}#approche`, label: t.nav.approach },
+  { href: url(pagePath('service:education', lang)), label: t.nav.education },
   { href: `${home}#urgence`, label: t.nav.availability },
   { href: url(pagePath('blog', lang)), label: t.nav.blog },
 ];
@@ -54,11 +55,11 @@ const links = [
         }
       </ul>
       <LangSwitcher lang={lang} page={page} />
-      <a class="pill contact" href={wa} target="_blank" rel="noopener">
-        <Icon name="whatsapp" size={18} /><span>{t.nav.contact}</span><span class="visually-hidden"> {t.ui.newTab}</span>
+      <a class="pill contact" href={form}>
+        <Icon name="form" size={18} /><span>{t.nav.contact}</span>
       </a>
-      <a class="wa-round" href={wa} target="_blank" rel="noopener" aria-label={`${t.contact.whatsapp} ${t.ui.newTab}`}>
-        <Icon name="whatsapp" size={22} />
+      <a class="wa-round" href={form} aria-label={t.contact.preBooking}>
+        <Icon name="form" size={22} />
       </a>
       <details class="menu" data-menu>
         <summary aria-label={t.ui.menu}>
@@ -68,8 +69,8 @@ const links = [
           <ul>
             {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
           </ul>
-          <a class="pill menu-cta" href={wa} target="_blank" rel="noopener">
-            <Icon name="whatsapp" size={20} />{t.contact.whatsapp}<span class="visually-hidden"> {t.ui.newTab}</span>
+          <a class="pill menu-cta" href={form}>
+            <Icon name="form" size={20} />{t.contact.preBooking}
           </a>
           <ul class="menu-social">
             {

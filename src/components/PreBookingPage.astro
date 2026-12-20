@@ -1,0 +1,283 @@
+---
+/**
+ * Pre-booking questionnaire. Nothing is stored or sent by the site: on submit, the answers are
+ * turned into a pre-filled WhatsApp message to PawZenTopia; the visitor taps "Send" themselves.
+ */
+import Base from '../layouts/Base.astro';
+import BookingRules from './BookingRules.astro';
+import { contact } from '../config/site';
+import { getLanguage, pagePath, url, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = getLanguage(lang).dict;
+const f = d.preBooking;
+const yesNo = [f.yes, f.no];
+const phone = lang === 'fr' ? contact.phoneLocal : contact.phoneIntl;
+---
+<Base lang={lang} page="preBooking" title={f.title}>
+  <article class="wrap prebook">
+    <h1>{f.title}</h1>
+    <p class="intro">{f.intro}</p>
+    <p class="hint">{f.vaccineHint}</p>
+    <div class="rules"><BookingRules lang={lang} /></div>
+
+    <noscript><p class="error">{f.noScript} <a href={`tel:${contact.phoneE164}`}>{phone}</a></p></noscript>
+
+    <form class="form" data-prebooking data-wa={contact.whatsapp} data-title={f.messageTitle} data-consent={f.consent} novalidate>
+      <fieldset>
+        <legend>{f.ownerTitle}</legend>
+        <label><span>{f.ownerName} *</span><input name={f.ownerName} autocomplete="name" required /></label>
+        <label><span>{f.phone} *</span><input name={f.phone} type="tel" autocomplete="tel" required /></label>
+        <label><span>{f.email} *</span><input name={f.email} type="email" autocomplete="email" required /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>{f.dogTitle}</legend>
+        <label><span>{f.dogName} *</span><input name={f.dogName} required /></label>
+        <label><span>{f.breed} *</span><input name={f.breed} required /></label>
+        <label><span>{f.age} *</span><input name={f.age} required /></label>
+        <label><span>{f.weight} *</span><input name={f.weight} inputmode="decimal" required /></label>
+        <div class="choice" role="radiogroup" aria-label={f.sex}>
+          <span class="q">{f.sex} *</span>
+          {f.sexOptions.map((o, i) => <label class="opt"><input type="radio" name={f.sex} value={o} required={i === 0} />{o}</label>)}
+        </div>
+        <div class="choice" role="radiogroup" aria-label={f.neutered}>
+          <span class="q">{f.neutered} *</span>
+          {yesNo.map((o, i) => <label class="opt"><input type="radio" name={f.neutered} value={o} required={i === 0} />{o}</label>)}
+        </div>
+        <div class="choice" role="radiogroup" aria-label={f.origin}>
+          <span class="q">{f.origin} *</span>
+          {f.originOptions.map((o, i) => <label class="opt"><input type="radio" name={f.origin} value={o} required={i === 0} />{o}</label>)}
+        </div>
+        <label><span>{f.adoptionAge} *</span><input name={f.adoptionAge} required /></label>
+        <div class="choice" role="radiogroup" aria-label={f.category}>
+          <span class="q">{f.category} *</span>
+          {yesNo.map((o, i) => <label class="opt"><input type="radio" name={f.category} value={o} required={i === 0} />{o}</label>)}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>{f.socialTitle}</legend>
+        {[f.withDogs, f.withCats, f.withChildren].map((q) => (
+          <div class="choice" role="radiogroup" aria-label={q}>
+            <span class="q">{q} *</span>
+            {f.getAlongOptions.map((o, i) => <label class="opt"><input type="radio" name={q} value={o} required={i === 0} />{o}</label>)}
+          </div>
+        ))}
+        <div class="choice">
+          <span class="q">{f.behaviours}</span>
+          {f.behaviourOptions.map((o) => <label class="opt"><input type="checkbox" name={f.behaviours} value={o} />{o}</label>)}
+        </div>
+        <label><span>{f.behaviourDetails}</span><textarea name={f.behaviourDetails} rows="3"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>{f.healthTitle}</legend>
+        <div class="choice" role="radiogroup" aria-label={f.vaccines}>
+          <span class="q">{f.vaccines} *</span>
+          {yesNo.map((o, i) => <label class="opt"><input type="radio" name={f.vaccines} value={o} required={i === 0} />{o}</label>)}
+        </div>
+        <label><span>{f.treatments}</span><textarea name={f.treatments} rows="3"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>{f.requestTitle}</legend>
+        <div class="choice">
+          <span class="q">{f.service} *</span>
+          {f.serviceOptions.map((o) => <label class="opt"><input type="checkbox" name={f.service} value={o} data-group-required />{o}</label>)}
+        </div>
+        <label><span>{f.dates} *</span><input name={f.dates} required /></label>
+      </fieldset>
+
+      <label class="consent"><input type="checkbox" name="consent" required /><span>{f.consent} *</span></label>
+
+      <p class="error" role="alert" data-error hidden>{f.required}</p>
+      <button class="pill" type="submit">{f.submit}</button>
+      <p class="back"><a href={url(pagePath('home', lang))}>← {d.legalPage.back}</a></p>
+    </form>
+  </article>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-prebooking]').forEach((form) => {
+    const error = form.querySelector<HTMLElement>('[data-error]')!;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const group = [...form.querySelectorAll<HTMLInputElement>('[data-group-required]')];
+      const groupOk = group.length === 0 || group.some((i) => i.checked);
+      if (!form.checkValidity() || !groupOk) {
+        error.hidden = false;
+        const first = form.querySelector<HTMLElement>(':invalid') ?? group[0];
+        first?.focus();
+        return;
+      }
+      error.hidden = true;
+      // One line per question, in the page's language; checkboxes are joined.
+      const data = new FormData(form);
+      const lines: string[] = [form.dataset.title ?? ''];
+      const seen = new Set<string>();
+      for (const [key] of data) {
+        if (key === 'consent' || seen.has(key)) continue;
+        seen.add(key);
+        const value = data.getAll(key).map(String).filter(Boolean).join(', ');
+        if (value) lines.push(`${key} : ${value}`);
+      }
+      lines.push(`✓ ${form.dataset.consent ?? ''}`);
+      const text = lines.join('\n');
+      window.location.assign(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`);
+    });
+  });
+</script>
+
+<style>
+  .prebook {
+    max-width: calc(820px + 2 * var(--pad));
+    padding-top: 56px;
+    padding-bottom: 100px;
+  }
+  h1 {
+    font-size: clamp(34px, 4.6vw, 52px);
+    line-height: 1.12;
+  }
+  .intro {
+    margin-top: 16px;
+    color: #4d6259;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .hint {
+    margin-top: 10px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .rules {
+    margin: 28px 0 8px;
+  }
+  .form {
+    display: grid;
+    gap: 22px;
+    margin-top: 24px;
+  }
+  fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 18px;
+    margin: 0;
+    padding: 24px 24px 26px;
+    border: 0;
+    border-radius: var(--radius-card);
+    background: #fff;
+    box-shadow: var(--shadow-card);
+  }
+  legend {
+    float: left;
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 0;
+    font-family: var(--serif);
+    font-size: 24px;
+    letter-spacing: -0.02em;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  input:not([type='radio']):not([type='checkbox']),
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #c5d9ce;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+    font-size: 16px;
+  }
+  textarea {
+    resize: vertical;
+  }
+  label:has(textarea) {
+    grid-column: 1 / -1;
+  }
+  .choice {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 18px;
+  }
+  .q {
+    flex-basis: 100%;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .opt {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 400;
+    font-size: 15px;
+  }
+  .opt input,
+  .consent input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--ink);
+  }
+  .consent {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .consent input {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .error {
+    color: #9a3d2a;
+    font-weight: 700;
+  }
+  .form .pill {
+    justify-self: start;
+    min-height: 54px;
+    padding-inline: 28px;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .back a {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 3px solid #a9654a;
+    outline-offset: 2px;
+  }
+  @media (max-width: 700px) {
+    .prebook {
+      padding-top: 36px;
+      padding-bottom: 70px;
+    }
+    fieldset {
+      grid-template-columns: 1fr;
+      padding: 20px 16px 22px;
+    }
+    .form .pill {
+      justify-self: stretch;
+    }
+  }
+</style>

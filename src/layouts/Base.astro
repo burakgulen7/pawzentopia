@@ -5,6 +5,7 @@ import type { ImageMetadata } from 'astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Intro from '../components/Intro.astro';
+import Announcement from '../components/Announcement.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import { getPhoto } from '../config/photos';
 import { contact, socials } from '../config/site';
@@ -131,11 +132,12 @@ const jsonLd = {
   <body>
     <Intro />
     <a class="skip" href="#main">{t.ui.skip}</a>
+    <Announcement lang={lang} />
     <Header lang={lang} page={page} />
     <main id="main">
       <slot />
     </main>
     <Footer lang={lang} />
-    <WhatsAppFloat lang={lang} />
+    {page !== 'preBooking' && <WhatsAppFloat lang={lang} />}
   </body>
 </html>

@@ -1,4 +1,5 @@
 ---
+import BookingRules from './BookingRules.astro';
 import PriceGroup from './PriceGroup.astro';
 import { getLanguage, pagePath, url, type Lang } from '../i18n';
 
@@ -20,11 +21,18 @@ const more = (key: 'pension' | 'creche' | 'petSitting' | 'education') => ({
     <p class="intro">{t.body}</p>
   </div>
 
+  <div class="rules"><BookingRules lang={lang} /></div>
+
   <div class="grid">
-    <PriceGroup lang={lang} group="training" links={[more('education')]} />
-    <PriceGroup lang={lang} group="boarding" links={[more('pension'), more('creche')]} />
-    <PriceGroup lang={lang} group="visits" links={[more('petSitting')]} />
-    <PriceGroup lang={lang} group="emergency" />
+    <div class="col">
+      <PriceGroup lang={lang} group="boarding" links={[more('pension'), more('creche')]} />
+      <PriceGroup lang={lang} group="grooming" />
+    </div>
+    <div class="col">
+      <PriceGroup lang={lang} group="training" links={[more('education')]} />
+      <PriceGroup lang={lang} group="visits" links={[more('petSitting')]} />
+      <PriceGroup lang={lang} group="emergency" />
+    </div>
   </div>
 
   <div class="cta">
@@ -54,11 +62,18 @@ const more = (key: 'pension' | 'creche' | 'petSitting' | 'education') => ({
     font-size: 16px;
     line-height: 1.6;
   }
+  .rules {
+    margin-bottom: 22px;
+  }
   .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
     align-items: start;
+  }
+  .col {
+    display: grid;
+    gap: 18px;
   }
   .cta {
     margin-top: 30px;
@@ -88,7 +103,8 @@ const more = (key: 'pension' | 'creche' | 'petSitting' | 'education') => ({
       font-size: 14px;
       line-height: 21px;
     }
-    .grid {
+    .grid,
+    .col {
       gap: 14px;
     }
     .cta .pill {

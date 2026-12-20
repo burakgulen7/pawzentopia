@@ -1,0 +1,79 @@
+---
+/**
+ * Reopening banner, first thing on every page (above the menu, phones included).
+ * Shown while `announcement.enabled` is true in src/config/site.ts — keep it until Marianna asks to remove it.
+ */
+import { announcement } from '../config/site';
+import { getLanguage, pagePath, url, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = getLanguage(lang).dict.announcement;
+---
+{
+  announcement.enabled && (
+    <aside class="announcement" aria-label={t.title}>
+      <div class="wrap inner">
+        <p class="title">{t.title}</p>
+        <p class="text">
+          {t.text}{' '}
+          <a href={url(pagePath('preBooking', lang))}>{t.cta} →</a>
+        </p>
+      </div>
+    </aside>
+  )
+}
+
+<style>
+  .announcement {
+    position: relative;
+    z-index: 25;
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px 22px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    text-align: center;
+  }
+  .title {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .text {
+    max-width: 760px;
+    color: #d6e7dc;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .text a {
+    display: inline-block;
+    padding: 6px 0 2px;
+    color: #fff;
+    font-weight: 700;
+    border-bottom: 1px solid currentColor;
+  }
+  @media (max-width: 800px) {
+    .inner {
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    .title {
+      font-size: 22px;
+    }
+    .text {
+      font-size: 12.5px;
+    }
+  }
+</style>

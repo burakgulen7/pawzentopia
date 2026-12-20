@@ -8,7 +8,7 @@ const en: ServiceDictionary = {
     more: 'Learn more →',
     servicesTitle: 'Our services',
     ctaTitle: 'Let’s talk about your companion.',
-    ctaText: 'Message us on WhatsApp: Marianna will get back to you to check availability and arrange the care.',
+    ctaText: 'Fill in the pre-booking questionnaire: it then opens in WhatsApp, and Marianna will get back to you.',
   },
   pages: {
     pension: {
@@ -33,10 +33,11 @@ const en: ServiceDictionary = {
           ],
         },
         { h2: 'Dog boarding prices', price: 'boarding' },
+        { h2: 'Cleaning & grooming', price: 'grooming' },
         {
           h2: 'How to book',
           p: [
-            'Message us on WhatsApp with the dates, your dog’s size and habits. Marianna will get back to you to check availability and arrange their arrival. We speak French, English and Turkish.',
+            'Fill in the pre-booking questionnaire (dates, your dog’s size and habits): it then opens in WhatsApp so you can send it. Book at least 10 days in advance; a 24-hour trial day is required before the first stay. We speak French, English and Turkish.',
           ],
         },
         {
@@ -55,7 +56,9 @@ const en: ServiceDictionary = {
           q: 'Does boarding include training?',
           a: 'No, boarding is care without training. For work on behaviour, see [[education|dog training]].',
         },
-        { q: 'How do I book?', a: 'By WhatsApp message, with the dates of the stay and a few words about your dog.' },
+        { q: 'Is a trial day required?', a: 'Yes. A paid 24-hour trial day is required before any first stay: your size’s price minus €10 ({trialPrice}).' },
+        { q: 'How far in advance should I book?', a: 'At least 10 days in advance. There is no last-minute boarding.' },
+        { q: 'How do I book?', a: 'By filling in the pre-booking questionnaire, which then opens in WhatsApp so you can send it.' },
       ],
     },
     creche: {
@@ -79,6 +82,7 @@ const en: ServiceDictionary = {
           ],
         },
         { h2: 'Dog day care prices', price: 'boarding' },
+        { h2: 'Cleaning & grooming', price: 'grooming' },
         {
           h2: 'Who is it for?',
           p: [
@@ -88,14 +92,16 @@ const en: ServiceDictionary = {
         {
           h2: 'How does it work?',
           p: [
-            'The first contact is on WhatsApp: tell us which days you need, your dog’s size and habits. Marianna will get back to you to arrange the first day.',
+            'Fill in the pre-booking questionnaire (days needed, your dog’s size and habits): it then opens in WhatsApp so you can send it. Book at least 10 days in advance; a 24-hour trial day is required before the first day.',
           ],
         },
       ],
       faq: [
         { q: 'How much is a day of day care?', a: 'From €{boardingMin} to €{boardingMax} per day, depending on your dog’s size.' },
         { q: 'Can my dog also stay overnight?', a: 'Yes, in [[pension|family boarding]] (overnight), depending on availability and at the same price per night.' },
-        { q: 'Does day care include training?', a: 'No. Day care is daytime care without training.' },
+        { q: 'Is there a package?', a: 'Yes: the 12-day day-care pack gives {crechePackPercent}% off the total.' },
+        { q: 'Is a trial day required?', a: 'Yes, a paid 24-hour trial day is required before the first visit ({trialPrice}).' },
+        { q: 'Does day care include training?', a: 'No. Day care is daytime care without training; [[education|educational day care]] is possible on quote.' },
         { q: 'Do you take cats?', a: 'No, cats are looked after at home only, with [[petSitting|cat sitting]].' },
       ],
     },
@@ -103,7 +109,7 @@ const en: ServiceDictionary = {
       slug: 'pet-sitting-toulouse',
       title: 'Pet sitting & cat sitting at home, Toulouse | PawZenTopia',
       description:
-        'Pet sitting at home in Saint-Jean and Toulouse: dog sitting with a walk and cat sitting, 40–60 minute visits, from €{catMin} per visit.',
+        'Pet sitting at home in Saint-Jean and Toulouse: dog sitting with a walk and cat sitting, 40–60 minute visits, {visitPrice} per visit.',
       h1: 'Pet sitting at home in Saint-Jean and Toulouse',
       name: 'Pet sitting at home',
       serviceType: 'Pet sitting at home (dog sitting, dog walking, cat sitting)',
@@ -115,27 +121,33 @@ const en: ServiceDictionary = {
         {
           h2: 'Dog sitting and walks',
           p: [
-            'During the visit, your dog enjoys a 40–60 minute walk (dog walking), care and attentive company. The price is adjusted to the dog’s size and the distance.',
+            'During the visit, your dog enjoys a 40–60 minute walk (dog walking), care and attentive company.',
           ],
         },
         {
           h2: 'Cat sitting at your home',
           p: [
-            'Cats are not boarded: cat sitting takes place at your home only. Each visit includes litter, food, cuddles or play and 40–60 minutes of company. The price is adjusted to the cat’s specific needs and the distance.',
+            'Cats are not boarded: cat sitting takes place at your home only. Each visit includes litter, food, cuddles or play and 40–60 minutes of company.',
           ],
         },
         { h2: 'Pet sitting prices', price: 'visits' },
         {
+          h2: 'A last-minute solution',
+          p: [
+            'Boarding does not accept last-minute requests. If you have no other solution, I can come and look after your dog at your home: meals, walks and needs. Your dog must be able to stay alone at night at home.',
+          ],
+        },
+        {
           h2: 'How to book',
           p: [
-            'Message us on WhatsApp with the dates, your pet and your town. Marianna will get back to you to arrange the visits. For regular visits, subscriptions and packages are available on request.',
+            'Fill in the pre-booking questionnaire: it then opens in WhatsApp so you can send it with your dates, your pet and your town. For regular visits, subscriptions and packages are available on request.',
           ],
         },
       ],
       faq: [
         { q: 'Do you look after cats?', a: 'Yes, at home only (cat sitting): cats are not boarded.' },
         { q: 'How long is a visit?', a: '40 to 60 minutes, one-to-one.' },
-        { q: 'How much is a visit?', a: 'Dog sitting: {dogPrice} per visit. Cat sitting: {catPrice} per visit. The price is adjusted to the animal and the distance.' },
+        { q: 'How much is a visit?', a: '{visitPrice} per visit, for a dog or a cat. {visitSurcharge}' },
         { q: 'Do you offer packages for regular visits?', a: 'Yes, subscriptions and regular packages are available on request, on quote.' },
         { q: 'Where do you work?', a: 'In Saint-Jean (31240) and the Toulouse metropolitan area.' },
       ],
@@ -143,14 +155,13 @@ const en: ServiceDictionary = {
     education: {
       slug: 'dog-training-toulouse',
       title: 'Dog training & behaviour in Toulouse | PawZenTopia',
-      description:
-        'Dog training, socialisation and rehabilitation in Saint-Jean (31240), near Toulouse: behavioural assessment, day sessions from €{trainingFrom} and packs.',
+      description: 'Dog training in Saint-Jean (31240), near Toulouse: free introductory meeting, behavioural assessment, one-to-one sessions from {sessionPrice} and packs.',
       h1: 'Dog training in Saint-Jean, near Toulouse',
       name: 'Dog training',
-      serviceType: 'Dog training, socialisation and rehabilitation',
+      serviceType: 'Dog training and behaviour',
       photo: 'training',
       intro: [
-        'Does your dog need to learn, get along better with others or regain their balance? PawZenTopia offers training, socialisation and rehabilitation in Saint-Jean (31240), for dogs from Toulouse and its metropolitan area.',
+        'Does your dog need to learn, get along better with others or regain their balance? PawZenTopia offers dog training in Saint-Jean (31240), for dogs from Toulouse and its metropolitan area.',
       ],
       sections: [
         {
@@ -160,25 +171,33 @@ const en: ServiceDictionary = {
           ],
         },
         {
-          h2: 'The behavioural assessment comes first',
+          h2: 'A free meeting to start',
           p: [
-            'Everything starts with a required initial behavioural assessment lasting 1 h to 1 h 30. It helps us understand your dog and choose the right option.',
+            'Before any commitment, a free, no-commitment introductory meeting of up to 25 minutes lets us get to know each other and talk about your dog.',
           ],
         },
         {
-          h2: 'Day sessions and packs',
+          h2: 'The behavioural assessment',
           p: [
-            'Sessions take place by the day: follow-up and standard socialisation, or support for complex needs and intensive rehabilitation. 5- and 10-day packs are also available.',
+            'The behavioural assessment lasts 1 h 30. It helps us understand your dog and choose the right support. It can take place at your home when the problem concerns everyday life in the house.',
+          ],
+        },
+        {
+          h2: 'One-to-one sessions, mainly outdoors',
+          p: [
+            'One-to-one training sessions take place mainly outdoors, in safe places. To start a programme after the assessment, plan at least 3 sessions: packs of 3, 5 and 8 sessions are available.',
           ],
         },
         { h2: 'Dog training prices', price: 'training' },
       ],
       faq: [
-        { q: 'Is the behavioural assessment required?', a: 'Yes. It lasts 1 h to 1 h 30 and costs {assessmentPrice}.' },
-        { q: 'Does the price depend on the dog’s size?', a: 'No. Prices depend only on the complexity of the behaviour, not on the dog’s size or weight.' },
-        { q: 'Are there packs?', a: 'Yes: 5-day pack ({pack5Price}) and 10-day pack ({pack10Price}).' },
-        { q: 'Is training included in boarding or day care?', a: 'No, [[pension|boarding]] and [[creche|day care]] are care without training.' },
-        { q: 'How do I start?', a: 'Message us on WhatsApp describing your dog and what worries you; we will set up the behavioural assessment together.' },
+        { q: 'Is the first meeting paid?', a: 'No. The introductory meeting is free and without commitment; it lasts up to 25 minutes.' },
+        { q: 'How much is the behavioural assessment?', a: 'The behavioural assessment costs {assessmentPrice} and lasts 1 h 30.' },
+        { q: 'How many sessions are needed?', a: 'At least 3 sessions to start a programme after the assessment. Packs of 3 sessions ({pack3Price}), 5 sessions ({pack5Price}) or 8 sessions ({pack8Price}).' },
+        { q: 'Where do the sessions take place?', a: 'Mainly outdoors, in safe places. The assessment can take place at your home when the problem concerns everyday life in the house.' },
+        { q: 'What about after the sessions?', a: 'You can contact me at any time with a question by message, free of charge. If your dog needs a new assessment or more sessions, we will do it together.' },
+        { q: 'Do you offer educational day care?', a: 'Yes, on quote, depending on the situation. Standard [[creche|dog day care]] is daytime care without training.' },
+        { q: 'How do I start?', a: 'Fill in the pre-booking questionnaire and choose “Training”: it then opens in WhatsApp so you can send it.' },
       ],
     },
   },

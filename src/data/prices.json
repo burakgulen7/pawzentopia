@@ -1,58 +1,85 @@
 {
   "training": {
-    "title_fr": "Éducation, sociabilisation & réhabilitation",
-    "title_en": "Training, socialisation & rehabilitation",
-    "title_tr": "Eğitim, sosyalleşme ve rehabilitasyon",
+    "title_fr": "Éducation canine",
+    "title_en": "Dog training",
+    "title_tr": "Köpek eğitimi",
+    "subtitle_fr": "Séances individuelles, en priorité à l’extérieur dans des lieux sécurisés. L’évaluation peut se faire au domicile quand le problème concerne le quotidien à la maison.",
+    "subtitle_en": "One-to-one sessions, mainly outdoors in safe places. The assessment can take place at your home when the problem concerns everyday life in the house.",
+    "subtitle_tr": "Bireysel seanslar, öncelikle dışarıda ve güvenli yerlerde. Sorun evdeki günlük yaşamla ilgiliyse değerlendirme evde yapılabilir.",
     "rows": [
       {
-        "key": "assessment",
-        "label_fr": "Bilan comportemental initial (obligatoire) · 1 h à 1 h 30",
-        "label_en": "Initial behavioural assessment (required) · 1 h to 1 h 30",
-        "label_tr": "İlk davranış değerlendirmesi (zorunlu) · 1–1,5 saat",
-        "min": 50,
-        "max": 60,
+        "key": "meeting",
+        "label_fr": "Rencontre préalable · sans engagement, 25 minutes maximum",
+        "label_en": "Introductory meeting · no commitment, 25 minutes maximum",
+        "label_tr": "Ön tanışma · bağlayıcı değil, en fazla 25 dakika",
+        "min": 0,
+        "max": null,
         "unit": "none"
       },
       {
-        "key": "daySession",
-        "label_fr": "Session journée — suivi & sociabilisation classique",
-        "label_en": "Day session — follow-up & standard socialisation",
-        "label_tr": "Günlük seans — takip ve klasik sosyalleşme",
-        "min": 35,
+        "key": "assessment",
+        "label_fr": "Bilan comportemental · 1 h 30",
+        "label_en": "Behavioural assessment · 1 h 30",
+        "label_tr": "Davranış değerlendirmesi · 1,5 saat",
+        "min": 50,
         "max": null,
-        "unit": "day"
+        "unit": "none"
       },
       {
-        "key": "dayComplex",
-        "label_fr": "Session journée — besoins complexes / réhabilitation lourde",
-        "label_en": "Day session — complex needs / intensive rehabilitation",
-        "label_tr": "Günlük seans — karmaşık ihtiyaçlar / yoğun rehabilitasyon",
-        "min": 45,
-        "max": 50,
-        "unit": "day"
+        "key": "session",
+        "label_fr": "Séance d’éducation individuelle",
+        "label_en": "One-to-one training session",
+        "label_tr": "Bireysel eğitim seansı",
+        "min": 55,
+        "max": null,
+        "unit": "hour"
+      },
+      {
+        "key": "pack3",
+        "label_fr": "Pack 3 séances",
+        "label_en": "3-session pack",
+        "label_tr": "3 seanslık paket",
+        "min": 150,
+        "max": null,
+        "unit": "none"
       },
       {
         "key": "pack5",
-        "label_fr": "Pack 5 journées",
-        "label_en": "5-day pack",
-        "label_tr": "5 günlük paket",
-        "min": 160,
+        "label_fr": "Pack 5 séances",
+        "label_en": "5-session pack",
+        "label_tr": "5 seanslık paket",
+        "min": 240,
         "max": null,
         "unit": "none"
       },
       {
-        "key": "pack10",
-        "label_fr": "Pack 10 journées",
-        "label_en": "10-day pack",
-        "label_tr": "10 günlük paket",
-        "min": 300,
+        "key": "pack8",
+        "label_fr": "Pack 8 séances",
+        "label_en": "8-session pack",
+        "label_tr": "8 seanslık paket",
+        "min": 360,
         "max": null,
         "unit": "none"
+      },
+      {
+        "key": "educationalDayCare",
+        "label_fr": "Crèche éducative",
+        "label_en": "Educational day care",
+        "label_tr": "Eğitimli kreş",
+        "min": null,
+        "max": null,
+        "unit": "none",
+        "detail_fr": "Selon la situation.",
+        "detail_en": "Depending on the situation.",
+        "detail_tr": "Duruma göre."
       }
     ],
-    "note_fr": "Les tarifs sont fixés uniquement selon la complexité du comportement, et non selon la taille ou le poids du chien.",
-    "note_en": "Prices depend only on the complexity of the behaviour, not on the dog’s size or weight.",
-    "note_tr": "Fiyatlar köpeğin boyutuna veya kilosuna göre değil, yalnızca davranışın karmaşıklığına göre belirlenir."
+    "note_fr": "Minimum 3 séances pour démarrer un accompagnement après le bilan.",
+    "note_en": "At least 3 sessions to start a programme after the assessment.",
+    "note_tr": "Değerlendirmeden sonra bir eğitime başlamak için en az 3 seans gerekir.",
+    "highlight_fr": "Un accompagnement complet. Même après la fin des séances, vous pouvez me recontacter à tout moment pour poser une question par message, gratuitement. Si votre chien a besoin d’une nouvelle analyse ou de reprendre des séances, nous le ferons ensemble.",
+    "highlight_en": "Complete support. Even after the sessions have ended, you can contact me at any time with a question by message, free of charge. If your dog needs a new assessment or more sessions, we will do it together.",
+    "highlight_tr": "Eksiksiz bir destek. Seanslar bittikten sonra da istediğiniz zaman mesajla ücretsiz soru sorabilirsiniz. Köpeğinizin yeni bir değerlendirmeye ya da yeniden seanslara ihtiyacı olursa bunu birlikte yaparız."
   },
   "boarding": {
     "title_fr": "Pension familiale (nuitée) & crèche (journée sans éducation)",
@@ -61,37 +88,37 @@
     "subtitle_fr": "Hébergement chaleureux à la maison ou garderie de jour, sans éducation.",
     "subtitle_en": "Warm home boarding or daytime care, without training.",
     "subtitle_tr": "Evde sıcak bir konaklama ya da eğitim içermeyen gündüz bakımı.",
-    "per_fr": "par jour ou par nuit",
-    "per_en": "per day or per night",
-    "per_tr": "gün ya da gece başına",
+    "per_fr": "par nuit (24 h) ou par journée de crèche",
+    "per_en": "per night (24 h) or per day-care day",
+    "per_tr": "gece (24 saat) ya da kreş günü başına",
     "rows": [
       {
         "size": "S",
         "label_fr": "Petit chien · jusqu’à 10 kg",
         "label_en": "Small dog · up to 10 kg",
         "label_tr": "Küçük köpek · 10 kg’a kadar",
-        "price": 18
+        "price": 25
       },
       {
         "size": "M",
         "label_fr": "Chien moyen · 10–20 kg",
         "label_en": "Medium dog · 10–20 kg",
         "label_tr": "Orta boy köpek · 10–20 kg",
-        "price": 20
+        "price": 30
       },
       {
         "size": "L",
         "label_fr": "Grand chien · 20–30 kg",
         "label_en": "Large dog · 20–30 kg",
         "label_tr": "Büyük köpek · 20–30 kg",
-        "price": 25
+        "price": 35
       },
       {
         "size": "XL",
         "label_fr": "Très grand chien · plus de 30 kg",
         "label_en": "Extra-large dog · over 30 kg",
         "label_tr": "Çok büyük köpek · 30 kg üzeri",
-        "price": 30
+        "price": 40
       }
     ],
     "offer_fr": "Offre longue durée : −3 € par jour/nuit à partir du 10ᵉ jour consécutif.",
@@ -99,7 +126,80 @@
     "offer_tr": "Uzun süre fırsatı: 10. ardışık günden itibaren gün/gece başına 3 € indirim.",
     "note_fr": "Les chats ne sont pas pris en pension, uniquement en visites à domicile.",
     "note_en": "Cats are not boarded — home visits only.",
-    "note_tr": "Kediler pansiyona kabul edilmez, yalnızca evde ziyaret yapılır."
+    "note_tr": "Kediler pansiyona kabul edilmez, yalnızca evde ziyaret yapılır.",
+    "crechePack": {
+      "days": 12,
+      "percent": 5,
+      "label_fr": "Pack crèche · 12 journées",
+      "label_en": "Day-care pack · 12 days",
+      "label_tr": "Kreş paketi · 12 gün",
+      "detail_fr": "Sur le total des 12 journées.",
+      "detail_en": "On the total of the 12 days.",
+      "detail_tr": "12 günün toplamı üzerinden."
+    },
+    "trial": {
+      "discount": 10,
+      "label_fr": "Journée d’essai · 24 h",
+      "label_en": "Trial day · 24 h",
+      "label_tr": "Deneme günü · 24 saat",
+      "detail_fr": "Payante et obligatoire avant tout premier séjour : tarif de votre gabarit moins 10 €.",
+      "detail_en": "Paid and required before any first stay: your size’s price minus €10.",
+      "detail_tr": "Ücretli ve ilk konaklamadan önce zorunlu: köpeğinizin boyutundaki fiyatın 10 € eksiği."
+    }
+  },
+  "grooming": {
+    "title_fr": "Nettoyage & toilettage",
+    "title_en": "Cleaning & grooming",
+    "title_tr": "Temizlik ve tüy bakımı",
+    "subtitle_fr": "Prévu au contrat de réservation, accepté à la signature.",
+    "subtitle_en": "Part of the booking contract, accepted when signing.",
+    "subtitle_tr": "Rezervasyon sözleşmesinde yer alır, imzayla kabul edilir.",
+    "rows": [
+      {
+        "key": "small",
+        "label_fr": "Chien jusqu’à 10 kg",
+        "label_en": "Dog up to 10 kg",
+        "label_tr": "10 kg’a kadar köpek",
+        "min": 40,
+        "max": null,
+        "unit": "none",
+        "fromPrice": true
+      },
+      {
+        "key": "medium",
+        "label_fr": "Chien de 10 à 20 kg",
+        "label_en": "Dog from 10 to 20 kg",
+        "label_tr": "10–20 kg köpek",
+        "min": 50,
+        "max": null,
+        "unit": "none",
+        "fromPrice": true
+      },
+      {
+        "key": "large",
+        "label_fr": "Chien de plus de 20 kg",
+        "label_en": "Dog over 20 kg",
+        "label_tr": "20 kg üzeri köpek",
+        "min": null,
+        "max": null,
+        "unit": "none"
+      },
+      {
+        "key": "medical",
+        "label_fr": "Soins avec shampoing médical (ex. allergie)",
+        "label_en": "Care with medicated shampoo (e.g. allergy)",
+        "label_tr": "Tıbbi şampuanla bakım (ör. alerji)",
+        "min": null,
+        "max": null,
+        "unit": "none",
+        "detail_fr": "Uniquement sur ordonnance vétérinaire, avec le produit fourni par le propriétaire.",
+        "detail_en": "Only with a vet’s prescription, using the product supplied by the owner.",
+        "detail_tr": "Yalnızca veteriner reçetesiyle ve sahibinin getirdiği ürünle."
+      }
+    ],
+    "note_fr": "Nettoyage nécessaire pendant le séjour (chien sali, roulé dans des excréments…) : facturé au tarif ci-dessus sans accord préalable, comme prévu au contrat. Toilettage demandé par le propriétaire : même tarif, à demander à la réservation.",
+    "note_en": "Cleaning needed during the stay (dog got dirty, rolled in excrement…): charged at the price above without prior agreement, as set out in the contract. Grooming requested by the owner: same price, to be requested when booking.",
+    "note_tr": "Konaklama sırasında gereken temizlik (kirlenen, dışkıya bulanan köpek…): sözleşmede belirtildiği gibi, önceden onay alınmadan yukarıdaki fiyattan faturalanır. Sahibin istediği tüy bakımı: aynı fiyat, rezervasyonda belirtilmelidir."
   },
   "visits": {
     "title_fr": "Dog sitting & cat sitting à domicile",
@@ -114,29 +214,36 @@
         "label_fr": "Dog sitting (chien)",
         "label_en": "Dog sitting",
         "label_tr": "Köpek bakımı",
-        "min": 15,
-        "max": 20,
+        "min": 20,
+        "max": null,
         "unit": "visit",
-        "detail_fr": "Inclut : promenade de 40–60 min, soins, présence. Tarif ajusté selon la taille du chien et la distance kilométrique.",
-        "detail_en": "Includes: 40–60 min walk, care, company. Price adjusted to the dog’s size and the distance.",
-        "detail_tr": "Dahil: 40–60 dk yürüyüş, bakım, refakat. Fiyat köpeğin boyutuna ve mesafeye göre belirlenir."
+        "detail_fr": "Inclut : promenade de 40–60 min, soins, présence.",
+        "detail_en": "Includes: 40–60 min walk, care, company.",
+        "detail_tr": "Dahil: 40–60 dk yürüyüş, bakım, refakat."
       },
       {
         "key": "cat",
         "label_fr": "Cat sitting (chat)",
         "label_en": "Cat sitting",
         "label_tr": "Kedi bakımı",
-        "min": 12,
-        "max": 15,
+        "min": 20,
+        "max": null,
         "unit": "visit",
-        "detail_fr": "Inclut : litière, nourriture, câlins/jeux, présence de 40–60 min. Tarif ajusté selon les besoins spécifiques du chat et la distance kilométrique.",
-        "detail_en": "Includes: litter, food, cuddles/play, 40–60 min of company. Price adjusted to the cat’s specific needs and the distance.",
-        "detail_tr": "Dahil: kum kabı, mama, sevgi/oyun, 40–60 dk refakat. Fiyat kedinin özel ihtiyaçlarına ve mesafeye göre belirlenir."
+        "detail_fr": "Inclut : litière, nourriture, câlins/jeux, présence de 40–60 min.",
+        "detail_en": "Includes: litter, food, cuddles/play, 40–60 min of company.",
+        "detail_tr": "Dahil: kum kabı, mama, sevgi/oyun, 40–60 dk refakat."
       }
     ],
     "footer_fr": "Abonnements & forfaits réguliers : sur demande / devis.",
     "footer_en": "Subscriptions & regular packages: on request / quote.",
-    "footer_tr": "Abonelikler ve düzenli paketler: talep üzerine / teklifle."
+    "footer_tr": "Abonelikler ve düzenli paketler: talep üzerine / teklifle.",
+    "surcharge": {
+      "amount": 5,
+      "km": 5,
+      "label_fr": "Supplément de 5 € au-delà de 5 km de Saint-Jean (31240).",
+      "label_en": "€5 extra beyond 5 km from Saint-Jean (31240).",
+      "label_tr": "Saint-Jean’dan (31240) 5 km’den uzak adresler için 5 € ek ücret."
+    }
   },
   "emergency": {
     "title_fr": "Cas d’urgence",

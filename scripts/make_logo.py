@@ -1,12 +1,14 @@
 """Create non-destructive web derivatives of the original PawZenTopia logo.
 
-The original file (assets/brand/pawzentopia-logo-original.jpeg) is never modified.
+The source files in assets/brand/ are never modified.
 Only near-white background pixels become transparent; lines and typography are untouched.
 Run: python3 scripts/make_logo.py
 """
 from PIL import Image
 
-SRC = "assets/brand/pawzentopia-logo-original.jpeg"
+# Current logo (received December 2026). The 2025 original is kept in assets/brand/ as well.
+SRC = "assets/brand/pawzentopia-logo-2026.webp"
+MARK_BOTTOM = 757  # px in the source: everything above is the house/PZT mark, below is the wordmark
 OUT = "src/assets/brand"
 
 img = Image.open(SRC).convert("RGB")
@@ -41,7 +43,7 @@ full = trim(transparent(img), 24)
 full.save(f"{OUT}/logo-full.png", optimize=True)
 
 # Mark only: the house + circle + PZT monogram (everything above the wordmark).
-mark = trim(transparent(img.crop((0, 0, 2048, 1245))), 16)
+mark = trim(transparent(img.crop((0, 0, img.width, MARK_BOTTOM))), 16)
 mark.save(f"{OUT}/logo-mark.png", optimize=True)
 
 # Favicons (square, mark centred on the cream page colour for legibility in tabs).

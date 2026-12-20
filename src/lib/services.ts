@@ -1,5 +1,5 @@
 /** Helpers for the service pages: placeholder values from the price file and simple inline links. */
-import { boarding, highlights, training, tx, visits, type PriceRow } from '../config/prices';
+import { boarding, crechePack, highlights, training, trialRange, tx, visits, visitSurcharge, type PriceRow } from '../config/prices';
 import { fill, getLanguage, pagePath, serviceKeys, url, type Lang, type ServiceKey } from '../i18n';
 
 const amount = (r: PriceRow | undefined, lang: Lang) => {
@@ -15,9 +15,13 @@ export function serviceValues(lang: Lang): Record<string, string | number> {
     boardingMin: highlights.boardingMin ?? '',
     boardingMax: highlights.boardingMax ?? '',
     boardingOffer: tx(boarding, 'offer', lang),
-    trainingFrom: highlights.trainingFrom ?? '',
-    dogMin: highlights.dogFrom ?? '',
-    catMin: highlights.catFrom ?? '',
+    sessionPrice: highlights.sessionPrice !== undefined ? fill(getLanguage(lang).dict.pricing.price, { n: highlights.sessionPrice }) : '',
+    visitPrice: highlights.visitPrice !== undefined ? fill(getLanguage(lang).dict.pricing.price, { n: highlights.visitPrice }) : '',
+    visitSurcharge: tx(visitSurcharge, 'label', lang),
+    trialPrice: trialRange ? fill(getLanguage(lang).dict.pricing.price, { n: trialRange.min === trialRange.max ? trialRange.min : `${trialRange.min}–${trialRange.max}` }) : '',
+    crechePackPercent: crechePack.percent ?? '',
+    pack3Price: amount(byKey(training.rows, 'pack3'), lang),
+    pack8Price: amount(byKey(training.rows, 'pack8'), lang),
     dogPrice: amount(byKey(visits.rows, 'dog'), lang),
     catPrice: amount(byKey(visits.rows, 'cat'), lang),
     assessmentPrice: amount(byKey(training.rows, 'assessment'), lang),

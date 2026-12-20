@@ -4,7 +4,6 @@ import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import { formatDate, getPosts, postPath, type Post } from '../../../lib/blog';
-import { whatsappUrl } from '../../../config/site';
 import { defaultLang, getLanguage, pagePath, url, type Lang } from '../../../i18n';
 
 export async function getStaticPaths() {
@@ -61,8 +60,8 @@ const { Content } = await render(post);
       <aside class="cta">
         <h2>{t.contact.heading}</h2>
         <p>{t.contact.body}</p>
-        <a class="pill" href={whatsappUrl(t.contact.whatsappMessage)} target="_blank" rel="noopener">
-          <Icon name="whatsapp" size={20} />{t.contact.whatsapp}<span class="visually-hidden"> {t.ui.newTab}</span>
+        <a class="pill" href={url(pagePath('preBooking', lang))}>
+          <Icon name="form" size={20} />{t.contact.preBooking}
         </a>
       </aside>
     </div>
@@ -129,6 +128,7 @@ const { Content } = await render(post);
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
+    overflow-wrap: anywhere;
   }
   .body :global(img) {
     display: block;

@@ -1,0 +1,134 @@
+---
+/** Home-page block that puts dog training forward (prices from src/data/prices.json). */
+import { Picture } from 'astro:assets';
+import { getPhoto } from '../config/photos';
+import { training, tx, type PriceRow } from '../config/prices';
+import { fill, getLanguage, pagePath, url, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = getLanguage(lang).dict;
+const t = d.educationHighlight;
+const photo = getPhoto('training');
+const keys = ['meeting', 'assessment', 'session', 'pack3'];
+const rows = keys.map((k) => training.rows.find((r) => r.key === k)).filter((r): r is PriceRow => !!r);
+const price = (r: PriceRow) =>
+  r.min === undefined ? d.pricing.onQuote : r.min === 0 ? d.pricing.free : fill(d.pricing.price, { n: r.min }) + (r.unit === 'hour' ? ` ${d.pricing.perHour}` : '');
+---
+<section class="wrap edu" aria-labelledby="edu-title">
+  <div class="card">
+    <div class="photo">
+      <Picture
+        src={photo.src}
+        alt={photo.alt[lang]}
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        quality={78}
+        widths={[360, 540, 720]}
+        sizes="(max-width: 900px) 92vw, 420px"
+        style={`object-position:${photo.position}`}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="copy">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 id="edu-title">{t.heading}</h2>
+      <p class="body">{t.body}</p>
+      <ul class="facts">
+        {rows.map((r) => (
+          <li><span>{tx(r, 'label', lang)}</span><strong>{price(r)}</strong></li>
+        ))}
+      </ul>
+      {tx(training, 'highlight', lang) && <p class="highlight">{tx(training, 'highlight', lang)}</p>}
+      <a class="pill" href={url(pagePath('service:education', lang))}>{t.cta}<span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .edu {
+    padding-bottom: 80px;
+  }
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 48px;
+    align-items: center;
+    padding: 34px;
+    border-radius: 28px;
+    background: var(--mint);
+  }
+  .photo {
+    overflow: hidden;
+    border-radius: 60px 22px 22px 22px;
+  }
+  .photo :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: cover;
+  }
+  .eyebrow {
+    padding-left: 3px;
+  }
+  h2 {
+    margin: 18px 0 14px;
+    font-size: 40px;
+    line-height: 1.15;
+  }
+  .body {
+    color: #4d6259;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .facts {
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .facts li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(37, 68, 60, 0.12);
+    font-size: 15px;
+  }
+  .facts strong {
+    flex-shrink: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 19px;
+  }
+  .highlight {
+    margin: 18px 0 22px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #fff;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.55;
+  }
+  @media (max-width: 900px) {
+    .card {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 20px;
+      border-radius: 22px;
+    }
+    .photo :global(img) {
+      aspect-ratio: 4 / 3;
+    }
+    h2 {
+      font-size: 29px;
+    }
+    .facts li {
+      font-size: 14px;
+    }
+    .pill {
+      width: 100%;
+    }
+  }
+</style>

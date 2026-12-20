@@ -35,9 +35,9 @@ Cliquez sur l’article dans la liste pour le modifier. Pour le supprimer : menu
 
 ## 6. Tarifs
 
-**Tarifs** : 4 groupes (Éducation · Pension & crèche · Dog/cat sitting · Cas d’urgence). Pour une fourchette
+**Tarifs** : 5 groupes (Éducation · Pension & crèche · Toilettage · Visites à domicile · Cas d’urgence). Pour une fourchette
 (ex. 50–60 €), mettez le petit montant dans **Prix (€)** et le grand dans **Prix maximum** ; pour un prix unique,
-laissez **Prix maximum** vide. **Unité** ajoute « / jour » ou « / passage ». Chaque texte existe en français,
+laissez **Prix maximum** vide. Un **Prix** vide affiche « Sur devis », **0** affiche « Gratuit », et **Afficher « dès … »** ajoute « dès ». **Unité** ajoute « / jour », « / passage » ou « / heure ». La journée d’essai, le pack crèche et le supplément kilométrique ont leurs propres champs. Chaque texte existe en français,
 anglais et turc. Ne touchez pas aux champs **Code interne**. Puis **Save** : les prix se mettent à jour dans les
 3 langues et dans les cartes « services ».
 

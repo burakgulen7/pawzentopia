@@ -76,13 +76,13 @@ content:
 
   - name: prices
     label: Tarifs
-    description: Prix en euros. Chaque texte existe en français, anglais et turc. Les montants des cartes « services » se mettent à jour automatiquement.
+    description: Prix en euros. Chaque texte existe en français, anglais et turc. Les cartes « services », la page d’accueil et les pages services se mettent à jour automatiquement.
     type: file
     path: src/data/prices.json
     format: json
     fields:
       - name: training
-        label: 1. Éducation, sociabilisation & réhabilitation
+        label: 1. Éducation canine
         type: object
         fields:
           - name: title_fr
@@ -94,6 +94,15 @@ content:
           - name: title_tr
             label: Titre (turc)
             type: string
+          - name: subtitle_fr
+            label: Sous-titre (français)
+            type: text
+          - name: subtitle_en
+            label: Sous-titre (anglais)
+            type: text
+          - name: subtitle_tr
+            label: Sous-titre (turc)
+            type: text
           - name: rows
             label: Lignes
             type: object
@@ -113,11 +122,14 @@ content:
                 label: Libellé (turc)
                 type: string
               - name: min
-                label: Prix (€) — ou prix minimum d’une fourchette
+                label: Prix (€) — 0 = gratuit, vide = sur devis
                 type: number
               - name: max
                 label: Prix maximum (€) — vide si prix unique
                 type: number
+              - name: fromPrice
+                label: Afficher « dès … »
+                type: boolean
               - name: unit
                 label: Unité
                 type: select
@@ -127,6 +139,16 @@ content:
                     - { value: none, label: "(aucune)" }
                     - { value: day, label: "/ jour" }
                     - { value: visit, label: "/ passage" }
+                    - { value: hour, label: "/ heure" }
+              - name: detail_fr
+                label: Détail (français)
+                type: text
+              - name: detail_en
+                label: Détail (anglais)
+                type: text
+              - name: detail_tr
+                label: Détail (turc)
+                type: text
           - name: note_fr
             label: Remarque (français)
             type: text
@@ -136,8 +158,17 @@ content:
           - name: note_tr
             label: Remarque (turc)
             type: text
+          - name: highlight_fr
+            label: Bloc mis en avant (français)
+            type: text
+          - name: highlight_en
+            label: Bloc mis en avant (anglais)
+            type: text
+          - name: highlight_tr
+            label: Bloc mis en avant (turc)
+            type: text
       - name: boarding
-        label: 2. Pension familiale & crèche
+        label: 2. Pension & crèche
         type: object
         fields:
           - name: title_fr
@@ -172,6 +203,10 @@ content:
             type: object
             list: true
             fields:
+              - name: key
+                label: Code interne (ne pas modifier)
+                type: string
+                readonly: true
               - name: size
                 label: Gabarit (S, M, L, XL)
                 type: string
@@ -185,7 +220,7 @@ content:
                 label: Libellé (turc)
                 type: string
               - name: price
-                label: Prix par jour ou par nuit (€)
+                label: Prix par nuit ou par journée (€)
                 type: number
           - name: offer_fr
             label: Offre (mise en avant) (français)
@@ -205,8 +240,61 @@ content:
           - name: note_tr
             label: Remarque (turc)
             type: text
-      - name: visits
-        label: 3. Dog sitting & cat sitting à domicile
+          - name: trial
+            label: Journée d’essai
+            type: object
+            fields:
+              - name: discount
+                label: Réduction par rapport au prix du gabarit (€)
+                type: number
+              - name: label_fr
+                label: Libellé (français)
+                type: string
+              - name: label_en
+                label: Libellé (anglais)
+                type: string
+              - name: label_tr
+                label: Libellé (turc)
+                type: string
+              - name: detail_fr
+                label: Détail (français)
+                type: text
+              - name: detail_en
+                label: Détail (anglais)
+                type: text
+              - name: detail_tr
+                label: Détail (turc)
+                type: text
+          - name: crechePack
+            label: Pack crèche
+            type: object
+            fields:
+              - name: days
+                label: Nombre de journées
+                type: number
+              - name: percent
+                label: Réduction (%)
+                type: number
+              - name: label_fr
+                label: Libellé (français)
+                type: string
+              - name: label_en
+                label: Libellé (anglais)
+                type: string
+              - name: label_tr
+                label: Libellé (turc)
+                type: string
+              - name: detail_fr
+                label: Détail (français)
+                type: text
+              - name: detail_en
+                label: Détail (anglais)
+                type: text
+              - name: detail_tr
+                label: Détail (turc)
+                type: text
+      - name: grooming
+        label: 3. Nettoyage & toilettage
         type: object
         fields:
           - name: title_fr
@@ -246,11 +334,14 @@ content:
                 label: Libellé (turc)
                 type: string
               - name: min
-                label: Prix (€) — ou prix minimum d’une fourchette
+                label: Prix (€) — 0 = gratuit, vide = sur devis
                 type: number
               - name: max
                 label: Prix maximum (€) — vide si prix unique
                 type: number
+              - name: fromPrice
+                label: Afficher « dès … »
+                type: boolean
               - name: unit
                 label: Unité
                 type: select
@@ -260,15 +351,112 @@ content:
                     - { value: none, label: "(aucune)" }
                     - { value: day, label: "/ jour" }
                     - { value: visit, label: "/ passage" }
+                    - { value: hour, label: "/ heure" }
               - name: detail_fr
-                label: Détail (inclut…) (français)
+                label: Détail (français)
                 type: text
               - name: detail_en
-                label: Détail (inclut…) (anglais)
+                label: Détail (anglais)
                 type: text
               - name: detail_tr
-                label: Détail (inclut…) (turc)
+                label: Détail (turc)
                 type: text
+          - name: note_fr
+            label: Remarque (français)
+            type: text
+          - name: note_en
+            label: Remarque (anglais)
+            type: text
+          - name: note_tr
+            label: Remarque (turc)
+            type: text
+      - name: visits
+        label: 4. Visites à domicile
+        type: object
+        fields:
+          - name: title_fr
+            label: Titre (français)
+            type: string
+          - name: title_en
+            label: Titre (anglais)
+            type: string
+          - name: title_tr
+            label: Titre (turc)
+            type: string
+          - name: subtitle_fr
+            label: Sous-titre (français)
+            type: text
+          - name: subtitle_en
+            label: Sous-titre (anglais)
+            type: text
+          - name: subtitle_tr
+            label: Sous-titre (turc)
+            type: text
+          - name: rows
+            label: Lignes
+            type: object
+            list: true
+            fields:
+              - name: key
+                label: Code interne (ne pas modifier)
+                type: string
+                readonly: true
+              - name: label_fr
+                label: Libellé (français)
+                type: string
+              - name: label_en
+                label: Libellé (anglais)
+                type: string
+              - name: label_tr
+                label: Libellé (turc)
+                type: string
+              - name: min
+                label: Prix (€) — 0 = gratuit, vide = sur devis
+                type: number
+              - name: max
+                label: Prix maximum (€) — vide si prix unique
+                type: number
+              - name: fromPrice
+                label: Afficher « dès … »
+                type: boolean
+              - name: unit
+                label: Unité
+                type: select
+                default: none
+                options:
+                  values:
+                    - { value: none, label: "(aucune)" }
+                    - { value: day, label: "/ jour" }
+                    - { value: visit, label: "/ passage" }
+                    - { value: hour, label: "/ heure" }
+              - name: detail_fr
+                label: Détail (français)
+                type: text
+              - name: detail_en
+                label: Détail (anglais)
+                type: text
+              - name: detail_tr
+                label: Détail (turc)
+                type: text
+          - name: surcharge
+            label: Supplément distance
+            type: object
+            fields:
+              - name: amount
+                label: Montant (€)
+                type: number
+              - name: km
+                label: Au-delà de … km
+                type: number
+              - name: label_fr
+                label: Texte affiché (français)
+                type: string
+              - name: label_en
+                label: Texte affiché (anglais)
+                type: string
+              - name: label_tr
+                label: Texte affiché (turc)
+                type: string
           - name: footer_fr
             label: Ligne finale (français)
             type: text
@@ -279,7 +467,7 @@ content:
             label: Ligne finale (turc)
             type: text
       - name: emergency
-        label: 4. Cas d’urgence
+        label: 5. Cas d’urgence
         type: object
         fields:
           - name: title_fr

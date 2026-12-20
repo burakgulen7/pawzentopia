@@ -6,7 +6,7 @@
 import type { Slot } from '../../config/photos';
 
 export type ServiceKey = 'pension' | 'creche' | 'petSitting' | 'education';
-export type PriceGroupKey = 'training' | 'boarding' | 'visits' | 'emergency';
+export type PriceGroupKey = 'training' | 'boarding' | 'grooming' | 'visits' | 'emergency';
 
 export type ServicePage = {
   slug: string;

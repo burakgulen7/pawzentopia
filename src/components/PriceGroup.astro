@@ -1,6 +1,18 @@
 ---
 /** One block of the price list (rendered from src/data/prices.json). Used on the home page and service pages. */
-import { boarding, emergency, training, tx, visits, type PriceRow } from '../config/prices';
+import {
+  boarding,
+  crechePack,
+  emergency,
+  grooming,
+  training,
+  trialDay,
+  trialRange,
+  tx,
+  visits,
+  visitSurcharge,
+  type PriceRow,
+} from '../config/prices';
 import { fill, getLanguage, type Lang } from '../i18n';
 import type { PriceGroupKey } from '../i18n/services/types';
 
@@ -12,92 +24,75 @@ interface Props {
 }
 const { lang, group, links = [] } = Astro.props;
 const t = getLanguage(lang).dict.pricing;
-const amount = (r: PriceRow) =>
-  r.min === undefined ? '' : fill(t.price, { n: r.max !== undefined && r.max !== r.min ? `${r.min}–${r.max}` : r.min });
-const unit = (r: PriceRow) => (r.unit === 'day' ? t.perDay : r.unit === 'visit' ? t.perVisit : '');
+const euros = (n: string | number) => fill(t.price, { n });
+const amount = (r: PriceRow) => {
+  if (r.min === undefined) return t.onQuote;
+  if (r.min === 0) return t.free;
+  const value = euros(r.max !== undefined && r.max !== r.min ? `${r.min}–${r.max}` : r.min);
+  return r.fromPrice ? fill(t.from, { price: value }) : value;
+};
+const unit = (r: PriceRow) =>
+  r.min ? (r.unit === 'day' ? t.perDay : r.unit === 'visit' ? t.perVisit : r.unit === 'hour' ? t.perHour : '') : '';
+const groups = { training, boarding, grooming, visits };
+const g = group === 'emergency' ? undefined : groups[group];
+const trialText = trialRange ? euros(trialRange.min === trialRange.max ? trialRange.min : `${trialRange.min}–${trialRange.max}`) : '';
+const packText = crechePack.percent ? fill(t.discount, { percent: crechePack.percent }) : '';
 ---
-{group === 'training' && (
-<article class="price-card">
-  <h3>{tx(training, 'title', lang)}</h3>
-  <ul class="rows">
-    {
-      training.rows.map((r) => (
-        <li>
-          <span class="label">{tx(r, 'label', lang)}</span>
-          <span class="price">
-            {amount(r)}
-            {unit(r) && <small>{unit(r)}</small>}
-          </span>
-        </li>
-      ))
-    }
-  </ul>
-  {tx(training, 'note', lang) && <p class="note">{tx(training, 'note', lang)}</p>}
-  {links.length > 0 && (
-    <p class="links">{links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
-  )}
-</article>
-)}
-{group === 'boarding' && (
-<article class="price-card">
-  <h3>{tx(boarding, 'title', lang)}</h3>
-  {tx(boarding, 'subtitle', lang) && <p class="subtitle">{tx(boarding, 'subtitle', lang)}</p>}
-  {tx(boarding, 'per', lang) && <p class="per">{tx(boarding, 'per', lang)}</p>}
-  <ul class="rows">
-    {
-      boarding.rows.map((r) => (
-        <li>
-          <span class="label">
-            {r.size && <span class="badge">{r.size}</span>}
-            {tx(r, 'label', lang)}
-          </span>
-          <span class="price">{amount(r)}</span>
-        </li>
-      ))
-    }
-  </ul>
-  {tx(boarding, 'offer', lang) && <p class="offer">{tx(boarding, 'offer', lang)}</p>}
-  {tx(boarding, 'note', lang) && <p class="note">{tx(boarding, 'note', lang)}</p>}
-  {links.length > 0 && (
-    <p class="links">{links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
-  )}
-</article>
-)}
-{group === 'visits' && (
-<article class="price-card">
-  <h3>{tx(visits, 'title', lang)}</h3>
-  {tx(visits, 'subtitle', lang) && <p class="subtitle">{tx(visits, 'subtitle', lang)}</p>}
-  <ul class="rows">
-    {
-      visits.rows.map((r) => (
-        <li class="has-detail">
-          <span class="label">{tx(r, 'label', lang)}</span>
-          <span class="price">
-            {amount(r)}
-            {unit(r) && <small>{unit(r)}</small>}
-          </span>
-          {tx(r, 'detail', lang) && <span class="detail">{tx(r, 'detail', lang)}</span>}
-        </li>
-      ))
-    }
-  </ul>
-  {tx(visits, 'footer', lang) && <p class="note">{tx(visits, 'footer', lang)}</p>}
-  {links.length > 0 && (
-    <p class="links">{links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
-  )}
-</article>
-)}
-{group === 'emergency' && (
-<article class="price-card emergency">
-  <h3>{tx(emergency, 'title', lang)}</h3>
-  {tx(emergency, 'badge', lang) && <p class="client-badge">{tx(emergency, 'badge', lang)}</p>}
-  <p class="text">{tx(emergency, 'text', lang)}</p>
-  {tx(emergency, 'price', lang) && <p class="quote">{tx(emergency, 'price', lang)}</p>}
-  {links.length > 0 && (
-    <p class="links">{links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
-  )}
-</article>
-)}
+{
+  g && (
+    <article class="price-card">
+      <h3>{tx(g, 'title', lang)}</h3>
+      {tx(g, 'subtitle', lang) && <p class="subtitle">{tx(g, 'subtitle', lang)}</p>}
+      {tx(g, 'per', lang) && <p class="per">{tx(g, 'per', lang)}</p>}
+      <ul class="rows">
+        {g.rows.map((r) => (
+          <li class:list={[tx(r, 'detail', lang) && 'has-detail']}>
+            <span class="label">
+              {r.size && <span class="badge">{r.size}</span>}
+              {tx(r, 'label', lang)}
+            </span>
+            <span class:list={['price', (r.min === undefined || r.min === 0) && 'price--text']}>
+              {amount(r)}
+              {unit(r) && <small>{unit(r)}</small>}
+            </span>
+            {tx(r, 'detail', lang) && <span class="detail">{tx(r, 'detail', lang)}</span>}
+          </li>
+        ))}
+        {group === 'boarding' && tx(trialDay, 'label', lang) && (
+          <li class="has-detail extra">
+            <span class="label">{tx(trialDay, 'label', lang)}</span>
+            <span class="price">{trialText}</span>
+            <span class="detail">{tx(trialDay, 'detail', lang)}</span>
+          </li>
+        )}
+        {group === 'boarding' && tx(crechePack, 'label', lang) && (
+          <li class="has-detail extra">
+            <span class="label">{tx(crechePack, 'label', lang)}</span>
+            <span class="price">{packText}</span>
+            <span class="detail">{tx(crechePack, 'detail', lang)}</span>
+          </li>
+        )}
+      </ul>
+      {group === 'visits' && tx(visitSurcharge, 'label', lang) && <p class="offer">{tx(visitSurcharge, 'label', lang)}</p>}
+      {tx(g, 'offer', lang) && <p class="offer">{tx(g, 'offer', lang)}</p>}
+      {tx(g, 'note', lang) && <p class="note">{tx(g, 'note', lang)}</p>}
+      {tx(g, 'footer', lang) && <p class="note">{tx(g, 'footer', lang)}</p>}
+      {tx(g, 'highlight', lang) && <p class="highlight">{tx(g, 'highlight', lang)}</p>}
+      {links.length > 0 && <p class="links">{links.map((l) => <a href={l.href}>{l.label}</a>)}</p>}
+    </article>
+  )
+}
+{
+  group === 'emergency' && (
+    <article class="price-card emergency">
+      <h3>{tx(emergency, 'title', lang)}</h3>
+      {tx(emergency, 'badge', lang) && <p class="client-badge">{tx(emergency, 'badge', lang)}</p>}
+      <p class="text">{tx(emergency, 'text', lang)}</p>
+      {tx(emergency, 'price', lang) && <p class="quote">{tx(emergency, 'price', lang)}</p>}
+      {links.length > 0 && <p class="links">{links.map((l) => <a href={l.href}>{l.label}</a>)}</p>}
+    </article>
+  )
+}
 
 <style>
   .pricing {
@@ -213,6 +208,23 @@ const unit = (r: PriceRow) => (r.unit === 'day' ? t.perDay : r.unit === 'visit' 
     font-family: var(--sans);
     font-size: 12px;
     letter-spacing: 0;
+  }
+  .price--text {
+    font-size: 17px;
+    letter-spacing: 0;
+  }
+  .rows li.extra {
+    border-top: 1px dashed var(--line);
+  }
+  .highlight {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--mint);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.55;
   }
   .detail {
     flex-basis: 100%;

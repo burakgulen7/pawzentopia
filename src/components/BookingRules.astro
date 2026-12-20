@@ -1,0 +1,78 @@
+---
+/** "Règles de réservation" box — home page (pricing) and top of the boarding page. */
+import { getLanguage, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+}
+const t = getLanguage(Astro.props.lang).dict;
+---
+<aside class="rules" aria-labelledby={`rules-${Astro.props.lang}`}>
+  <p class="notice">{t.pricing.noticeTitle}</p>
+  <p class="notice-sub">{t.pricing.noticeText}</p>
+  <h3 id={`rules-${Astro.props.lang}`}>{t.booking.title}</h3>
+  <ul>
+    {t.booking.rules.map((r) => <li>{r}</li>)}
+  </ul>
+</aside>
+
+<style>
+  .rules {
+    padding: 26px 30px 24px;
+    border: 2px solid var(--terra);
+    border-radius: var(--radius-card);
+    background: #fdf6f1;
+  }
+  .notice {
+    color: #8f4f36;
+    font-family: var(--serif);
+    font-size: 23px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .notice-sub {
+    margin-top: 6px;
+    color: #6e4a3b;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  h3 {
+    margin: 20px 0 10px;
+    font-size: 20px;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    padding-left: 22px;
+    color: #4d6259;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  @media (max-width: 800px) {
+    .rules {
+      padding: 22px 18px 20px;
+    }
+    .notice {
+      font-size: 19px;
+    }
+    ul {
+      grid-template-columns: 1fr;
+    }
+    li {
+      font-size: 14px;
+    }
+  }
+</style>

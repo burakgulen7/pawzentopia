@@ -42,11 +42,12 @@ export function url(path = '') {
 /** Pages that exist in every language, used for the language switcher and hreflang. */
 export const serviceKeys: ServiceKey[] = ['pension', 'creche', 'petSitting', 'education'];
 export type { ServiceKey };
-export type PageKey = 'home' | 'legal' | 'blog' | `service:${ServiceKey}`;
+export type PageKey = 'home' | 'legal' | 'blog' | 'preBooking' | `service:${ServiceKey}`;
 export function pagePath(page: PageKey, code: Lang) {
   const dict = getLanguage(code).dict;
   if (page === 'legal') return `${langPrefix(code)}${dict.legalPage.slug}/`;
   if (page === 'blog') return `${langPrefix(code)}blog/`;
+  if (page === 'preBooking') return `${langPrefix(code)}${dict.preBooking.slug}/`;
   if (page.startsWith('service:')) {
     const key = page.slice('service:'.length) as ServiceKey;
     return `${langPrefix(code)}${getLanguage(code).services.pages[key].slug}/`;

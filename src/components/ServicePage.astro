@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import BookingRules from './BookingRules.astro';
 import FindUs from './FindUs.astro';
 import Icon from './Icon.astro';
 import PriceGroup from './PriceGroup.astro';
@@ -8,7 +9,6 @@ import RatingBadge from './RatingBadge.astro';
 import { getPhoto } from '../config/photos';
 import { serviceVideos } from '../config/videos';
 import { highlights, training, visits } from '../config/prices';
-import { whatsappUrl } from '../config/site';
 import { plainText, richText } from '../lib/services';
 import { getLanguage, pagePath, serviceKeys, url, type Lang, type ServiceKey } from '../i18n';
 
@@ -74,8 +74,8 @@ const jsonLd = [
           <h1>{page.h1}</h1>
           {page.intro.map((p) => <p class="intro" set:html={richText(p, lang)} />)}
           <div class="actions">
-            <a class="pill" href={whatsappUrl(t.contact.whatsappMessage)} target="_blank" rel="noopener">
-              <Icon name="whatsapp" size={20} />{t.contact.whatsapp}<span class="visually-hidden"> {t.ui.newTab}</span>
+            <a class="pill" href={url(pagePath('preBooking', lang))}>
+              <Icon name="form" size={20} />{t.contact.preBooking}
             </a>
             <RatingBadge lang={lang} />
           </div>
@@ -117,6 +117,8 @@ const jsonLd = [
         </div>
       </header>
 
+      {service === 'pension' && <div class="rules"><BookingRules lang={lang} /></div>}
+
       <div class="content">
         {
           page.sections.map((s) => (
@@ -144,8 +146,8 @@ const jsonLd = [
           <h2>{ui.ctaTitle}</h2>
           <p>{ui.ctaText}</p>
           <p class="note">{t.contact.note}</p>
-          <a class="pill" href={whatsappUrl(t.contact.whatsappMessage)} target="_blank" rel="noopener">
-            <Icon name="whatsapp" size={20} />{t.contact.whatsapp}<span class="visually-hidden"> {t.ui.newTab}</span>
+          <a class="pill" href={url(pagePath('preBooking', lang))}>
+            <Icon name="form" size={20} />{t.contact.preBooking}
           </a>
         </aside>
 
@@ -309,6 +311,10 @@ const jsonLd = [
     aspect-ratio: 4 / 4.4;
     height: auto;
     object-fit: cover;
+  }
+  .rules {
+    max-width: 960px;
+    margin-top: 56px;
   }
   .content {
     max-width: 760px;

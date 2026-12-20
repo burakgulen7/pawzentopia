@@ -132,3 +132,21 @@ Base prices in euros, **per dog, per day**, according to the dog's size (no mult
 - A 5 s muted loop of the steadiest moments (four dogs at rest) replaces the photo at the top of the
   "Pension canine" page on screens wider than 800 px without reduced motion; the photo stays as fallback and on
   phones. WebM + MP4 in `public/videos/`, original archived in `assets/videos/`. Pause button (WCAG 2.2.2).
+
+## Mari's changes (20 December 2026) — they override anything above
+
+- Closed until reopening: a band "Réouverture en mars 2027" on every page (`announcement.enabled` in
+  `src/config/site.ts`; set to `false` when Mari asks). No online payment.
+- Pension / crèche by weight: ≤ 10 kg 25 €, 10–20 kg 30 €, 20–30 kg 35 €, > 30 kg 40 € (per night or crèche day);
+  −3 €/day from the 10th consecutive day; 12-day crèche pack −5 %; paid, mandatory trial day = size price − 10 €.
+- Grooming: from 40 € (≤ 10 kg), from 50 € (10–20 kg), > 20 kg and medical shampoo on quote.
+- Home visits (dog & cat): 20 € per visit, +5 € beyond 5 km from Saint-Jean.
+- Education: free meeting (25 min max — to confirm), assessment 50 € (1 h 30), session 55 €/h, packs 3/5/8 =
+  150/240/360 €, minimum 3 sessions, educational day care on quote. Education promoted in the nav and on the home page.
+- Booking: at least 10 days in advance, no last-minute boarding; last minute → home visits; emergency line reserved
+  for already-known clients. Booking rules box on the home page and on the pension page.
+- New clients use the pre-booking questionnaire (`/pre-reservation/`, `/en/pre-booking/`, `/tr/on-rezervasyon/`),
+  which opens WhatsApp with a pre-filled message to Mari (no server, no data stored). Known clients call directly.
+- New logo `assets/brand/pawzentopia-logo-2026.webp` (chat copy; replace with the high-resolution original when
+  available and re-run `scripts/make_logo.py` and `scripts/trace_logo.py`).
+- Waiting for Mari's texts: CGV page, "Comment ça se passe" page, education details; insurance section stays hidden.

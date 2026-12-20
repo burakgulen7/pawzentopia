@@ -1,12 +1,16 @@
 ---
+/**
+ * Last-minute panel. No last-minute boarding: the alternative is home visits (the dog stays at
+ * its own home and must be able to stay alone at night). Emergencies are for existing clients only.
+ */
 import Icon from './Icon.astro';
-import { whatsappUrl } from '../config/site';
-import { emergency, tx } from '../config/prices';
-import { getLanguage, type Lang } from '../i18n';
+import { contact } from '../config/site';
+import { getLanguage, pagePath, url, type Lang } from '../i18n';
 interface Props {
   lang: Lang;
 }
-const d = getLanguage(Astro.props.lang).dict;
+const { lang } = Astro.props;
+const d = getLanguage(lang).dict;
 const t = d.urgent;
 ---
 <section class="wrap urgent" id="urgence" aria-labelledby="urgent-title">
@@ -14,12 +18,15 @@ const t = d.urgent;
     <div class="copy">
       <p class="eyebrow">{t.eyebrow}</p>
       <h2 id="urgent-title">{t.heading}</h2>
-      {tx(emergency, 'badge', Astro.props.lang) && <p class="badge">{tx(emergency, 'badge', Astro.props.lang)}</p>}
-      <p class="body">{tx(emergency, 'text', Astro.props.lang)}</p>
+      <p class="body">{t.body}</p>
     </div>
-    <a class="pill pill--light" href={whatsappUrl(d.contact.whatsappMessage)} target="_blank" rel="noopener">
-      <Icon name="whatsapp" size={20} />{t.cta}<span class="visually-hidden"> {d.ui.newTab}</span>
-    </a>
+    <div class="actions">
+      <a class="pill pill--light" href={url(pagePath('service:petSitting', lang))}>{t.visits}<span aria-hidden="true">↗</span></a>
+      <div class="emergency">
+        <a class="pill pill--ghost" href={`tel:${contact.phoneE164}`}><Icon name="phone" size={18} />{t.emergency}</a>
+        <p class="badge">{t.emergencyBadge}</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -43,41 +50,46 @@ const t = d.urgent;
     font-size: 11px;
   }
   h2 {
+    max-width: 720px;
     margin: 22px 0 22px -4px;
     font-size: 36px;
     line-height: 1.2;
     letter-spacing: -0.03em;
   }
-  .badge {
-    display: inline-block;
-    margin-bottom: 14px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(232, 243, 237, 0.14);
-    color: #e9f5ea;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.4;
-  }
   .body {
-    max-width: 760px;
+    max-width: 720px;
     color: #d6e7dc;
     font-size: 15px;
     line-height: 1.6;
   }
-  .pill {
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
     flex-shrink: 0;
-    min-width: 206px;
-    padding-inline: 20px 26px;
+    min-width: 240px;
   }
-  @media (max-width: 800px) {
-    .urgent {
-      padding-top: 40px;
-      padding-bottom: 50px;
-    }
+  .pill--ghost {
+    background: transparent;
+    border-color: rgba(233, 245, 234, 0.7);
+    color: #e9f5ea;
+    width: 100%;
+  }
+  .pill--ghost:hover {
+    background: rgba(233, 245, 234, 0.12);
+  }
+  .badge {
+    margin-top: 8px;
+    color: #bad5c4;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+  }
+  @media (max-width: 900px) {
     .box {
       display: block;
-      padding: 32px 20px 12px;
+      padding: 32px 20px 24px;
       border-radius: 22px;
     }
     .eyebrow {
@@ -90,12 +102,11 @@ const t = d.urgent;
     }
     .body {
       margin-bottom: 24px;
-      font-size: 13px;
-      line-height: 20px;
+      font-size: 13.5px;
+      line-height: 21px;
     }
-    .pill {
+    .actions {
       min-width: 0;
-      margin-bottom: 12px;
     }
   }
 </style>

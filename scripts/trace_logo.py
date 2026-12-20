@@ -11,11 +11,13 @@ import numpy as np
 import potrace
 from PIL import Image
 
-SRC = 'assets/brand/pawzentopia-logo-original.jpeg'
-SCALE = 1024 / 2048  # trace at 1024 px; coordinates are expressed in original 2048 px space
+SRC = 'assets/brand/pawzentopia-logo-2026.webp'
+# Region limits in source pixels: wordmark starts below MARK_BOTTOM; the lotus sits top-right.
+MARK_BOTTOM, LOTUS_BOTTOM, LOTUS_LEFT = 745, 200, 680
 
 img = Image.open(SRC).convert('L')
-small = img.resize((1024, 1024), Image.LANCZOS)
+SCALE = 1024 / img.width  # trace at 1024 px; coordinates are expressed in source pixels
+small = img.resize((1024, round(img.height * SCALE)), Image.LANCZOS)
 # potracer traces the boundaries of the False region, so pass the background as True.
 bitmap = np.array(small) >= 128
 
@@ -42,7 +44,7 @@ def bbox(curve):
 shapes = []
 for c in plist:
     x0, y0, x1, y1 = bbox(c)
-    region = 'text' if y0 > 1245 else ('lotus' if y1 < 330 and x0 > 1040 else 'mark')
+    region = 'text' if y0 > MARK_BOTTOM else ('lotus' if y1 < LOTUS_BOTTOM and x0 > LOTUS_LEFT else 'mark')
     shapes.append({'d': curve_d(c), 'region': region, 'bbox': [x0, y0, x1, y1]})
 
 def compound(regions):
@@ -57,7 +59,7 @@ def vb(regions, pad=20):
 
 full_vb = vb(['mark', 'lotus', 'text'])
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{" ".join(map(str, full_vb))}">'
-       f'<path fill="#01504f" fill-rule="evenodd" d="{compound(["mark", "lotus", "text"])}"/></svg>\n')
+       f'<path fill="#025454" fill-rule="evenodd" d="{compound(["mark", "lotus", "text"])}"/></svg>\n')
 open('src/assets/brand/logo-traced.svg', 'w').write(svg)
 
 # Stroke order for the "line reveal": outer/larger shapes first, lotus last.

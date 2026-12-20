@@ -1,22 +1,15 @@
 ---
-/** Small floating WhatsApp button, phones only. Hidden while the logo intro plays. */
+/** Small floating pre-booking button, phones only. Hidden while the logo intro plays. */
 import Icon from './Icon.astro';
-import { whatsappUrl } from '../config/site';
-import { getLanguage, type Lang } from '../i18n';
+import { getLanguage, pagePath, url, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
 }
 const t = getLanguage(Astro.props.lang).dict;
 ---
-<a
-  class="wa-float"
-  href={whatsappUrl(t.contact.whatsappMessage)}
-  target="_blank"
-  rel="noopener"
-  aria-label={`${t.contact.whatsapp} ${t.ui.newTab}`}
->
-  <Icon name="whatsapp" size={28} />
+<a class="wa-float" href={url(pagePath('preBooking', Astro.props.lang))} aria-label={t.contact.preBooking}>
+  <Icon name="form" size={28} />
 </a>
 
 <style>

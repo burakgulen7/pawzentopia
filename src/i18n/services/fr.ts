@@ -8,7 +8,7 @@ const fr: ServiceDictionary = {
     more: 'En savoir plus →',
     servicesTitle: 'Nos services',
     ctaTitle: 'Parlons de votre compagnon.',
-    ctaText: 'Écrivez-nous sur WhatsApp : Marianna vous répond pour vérifier les disponibilités et organiser la garde.',
+    ctaText: 'Remplissez le questionnaire de pré-réservation : il s’ouvre ensuite dans WhatsApp, et Marianna vous répond.',
   },
   pages: {
     pension: {
@@ -33,10 +33,11 @@ const fr: ServiceDictionary = {
           ],
         },
         { h2: 'Tarifs de la pension canine', price: 'boarding' },
+        { h2: 'Nettoyage & toilettage', price: 'grooming' },
         {
           h2: 'Comment réserver ?',
           p: [
-            'Écrivez-nous sur WhatsApp en précisant les dates, le gabarit et les habitudes de votre chien. Marianna vous répond pour vérifier les disponibilités et organiser son arrivée. Nous parlons français, anglais et turc.',
+            'Remplissez le questionnaire de pré-réservation (dates, gabarit, habitudes de votre chien) : il s’ouvre ensuite dans WhatsApp pour l’envoyer. Réservez au minimum 10 jours à l’avance ; une journée d’essai de 24 h est obligatoire avant le premier séjour. Nous parlons français, anglais et turc.',
           ],
         },
         {
@@ -58,7 +59,12 @@ const fr: ServiceDictionary = {
           q: 'La pension inclut-elle de l’éducation ?',
           a: 'Non, la pension est une garde sans éducation. Pour un travail sur le comportement, voir l’[[education|éducation canine]].',
         },
-        { q: 'Comment réserver ?', a: 'Par message WhatsApp, avec les dates du séjour et quelques mots sur votre chien.' },
+        {
+          q: 'Faut-il faire une journée d’essai ?',
+          a: 'Oui. Une journée d’essai de 24 h, payante, est obligatoire avant tout premier séjour : tarif de votre gabarit moins 10 € ({trialPrice}).',
+        },
+        { q: 'Combien de temps à l’avance faut-il réserver ?', a: 'Au minimum 10 jours à l’avance. Il n’y a pas de garde de dernière minute en pension.' },
+        { q: 'Comment réserver ?', a: 'En remplissant le questionnaire de pré-réservation, qui s’ouvre ensuite dans WhatsApp pour l’envoyer.' },
       ],
     },
     creche: {
@@ -82,6 +88,7 @@ const fr: ServiceDictionary = {
           ],
         },
         { h2: 'Tarifs de la crèche canine', price: 'boarding' },
+        { h2: 'Nettoyage & toilettage', price: 'grooming' },
         {
           h2: 'Pour qui ?',
           p: [
@@ -91,7 +98,7 @@ const fr: ServiceDictionary = {
         {
           h2: 'Comment ça se passe ?',
           p: [
-            'Le premier contact se fait sur WhatsApp : indiquez-nous les jours qui vous intéressent, le gabarit et les habitudes de votre chien. Marianna vous répond pour organiser la première journée.',
+            'Remplissez le questionnaire de pré-réservation (jours souhaités, gabarit, habitudes de votre chien) : il s’ouvre ensuite dans WhatsApp pour l’envoyer. Réservez au minimum 10 jours à l’avance ; une journée d’essai de 24 h est obligatoire avant la première journée.',
           ],
         },
       ],
@@ -101,7 +108,9 @@ const fr: ServiceDictionary = {
           q: 'Mon chien peut-il aussi rester la nuit ?',
           a: 'Oui, en [[pension|pension familiale]] (nuitée), selon les disponibilités et au même tarif par nuit.',
         },
-        { q: 'La crèche inclut-elle de l’éducation ?', a: 'Non. La crèche est une garde de jour sans éducation.' },
+        { q: 'Existe-t-il un forfait ?', a: 'Oui : le pack crèche de 12 journées donne −{crechePackPercent} % sur le total.' },
+        { q: 'Faut-il une journée d’essai ?', a: 'Oui, une journée d’essai de 24 h, payante, est obligatoire avant la première venue ({trialPrice}).' },
+        { q: 'La crèche inclut-elle de l’éducation ?', a: 'Non. La crèche est une garde de jour sans éducation ; une [[education|crèche éducative]] est possible sur devis.' },
         { q: 'Accueillez-vous les chats ?', a: 'Non, les chats sont gardés uniquement à domicile, en [[petSitting|cat sitting]].' },
       ],
     },
@@ -109,7 +118,7 @@ const fr: ServiceDictionary = {
       slug: 'pet-sitting-toulouse',
       title: 'Pet sitting & garde de chat à Toulouse | PawZenTopia',
       description:
-        'Pet sitting à domicile à Saint-Jean et Toulouse : dog sitting avec promenade et cat sitting (garde de chat), visites de 40 à 60 min, dès {catMin} € le passage.',
+        'Pet sitting à domicile à Saint-Jean et Toulouse : dog sitting avec promenade et cat sitting (garde de chat), visites de 40 à 60 min, {visitPrice} le passage.',
       h1: 'Pet sitting à domicile à Saint-Jean et Toulouse',
       name: 'Pet sitting à domicile',
       serviceType: 'Pet sitting à domicile (dog sitting, promenade, cat sitting)',
@@ -121,20 +130,26 @@ const fr: ServiceDictionary = {
         {
           h2: 'Dog sitting et promenade',
           p: [
-            'Pendant la visite, votre chien profite d’une promenade de 40 à 60 minutes (dog walking), de soins et d’une présence attentive. Le tarif est ajusté selon la taille du chien et la distance kilométrique.',
+            'Pendant la visite, votre chien profite d’une promenade de 40 à 60 minutes (dog walking), de soins et d’une présence attentive.',
           ],
         },
         {
           h2: 'Cat sitting : la garde de chat à domicile',
           p: [
-            'Les chats ne sont pas pris en pension : la garde de chat se fait uniquement chez vous. À chaque passage : litière, nourriture, câlins ou jeux, et une présence de 40 à 60 minutes. Le tarif est ajusté selon les besoins spécifiques du chat et la distance kilométrique.',
+            'Les chats ne sont pas pris en pension : la garde de chat se fait uniquement chez vous. À chaque passage : litière, nourriture, câlins ou jeux, et une présence de 40 à 60 minutes.',
           ],
         },
         { h2: 'Tarifs du pet sitting', price: 'visits' },
         {
+          h2: 'Une solution de dernière minute',
+          p: [
+            'La pension n’accepte pas de garde de dernière minute. Si vous n’avez pas d’autre solution, je peux venir m’occuper de votre chien chez vous : repas, promenade et besoins. Votre chien doit pouvoir rester seul la nuit à la maison.',
+          ],
+        },
+        {
           h2: 'Comment réserver ?',
           p: [
-            'Écrivez-nous sur WhatsApp en indiquant les dates, votre animal et votre commune. Marianna vous répond pour organiser les visites. Pour des passages réguliers, les abonnements et forfaits sont proposés sur demande.',
+            'Remplissez le questionnaire de pré-réservation : il s’ouvre ensuite dans WhatsApp pour l’envoyer, avec vos dates, votre animal et votre commune. Pour des passages réguliers, les abonnements et forfaits sont proposés sur demande.',
           ],
         },
       ],
@@ -143,7 +158,7 @@ const fr: ServiceDictionary = {
         { q: 'Combien de temps dure une visite ?', a: 'De 40 à 60 minutes, de façon individuelle.' },
         {
           q: 'Combien coûte une visite ?',
-          a: 'Dog sitting : {dogPrice} par passage. Cat sitting : {catPrice} par passage. Le tarif est ajusté selon l’animal et la distance.',
+          a: '{visitPrice} par passage, pour un chien comme pour un chat. {visitSurcharge}',
         },
         { q: 'Proposez-vous des forfaits pour des visites régulières ?', a: 'Oui, les abonnements et forfaits réguliers sont proposés sur demande, sur devis.' },
         { q: 'Où intervenez-vous ?', a: 'À Saint-Jean (31240) et dans la métropole toulousaine.' },
@@ -152,14 +167,13 @@ const fr: ServiceDictionary = {
     education: {
       slug: 'education-canine-toulouse',
       title: 'Éducation canine & comportement, Toulouse | PawZenTopia',
-      description:
-        'Éducation, sociabilisation et réhabilitation canine à Saint-Jean (31240), près de Toulouse : bilan comportemental, sessions journée dès {trainingFrom} € et packs.',
+      description: 'Éducation canine à Saint-Jean (31240), près de Toulouse : rencontre gratuite, bilan comportemental, séances individuelles dès {sessionPrice} et packs.',
       h1: 'Éducation canine à Saint-Jean, près de Toulouse',
       name: 'Éducation canine',
-      serviceType: 'Éducation, sociabilisation et réhabilitation canine',
+      serviceType: 'Éducation canine et comportement',
       photo: 'training',
       intro: [
-        'Votre chien a besoin d’apprendre, de mieux vivre avec les autres ou de retrouver son équilibre ? PawZenTopia propose un accompagnement d’éducation, de sociabilisation et de réhabilitation à Saint-Jean (31240), pour les chiens de Toulouse et de sa métropole.',
+        'Votre chien a besoin d’apprendre, de mieux vivre avec les autres ou de retrouver son équilibre ? PawZenTopia propose un accompagnement d’éducation canine à Saint-Jean (31240), pour les chiens de Toulouse et de sa métropole.',
       ],
       sections: [
         {
@@ -169,28 +183,33 @@ const fr: ServiceDictionary = {
           ],
         },
         {
-          h2: 'Le bilan comportemental, première étape',
+          h2: 'Une rencontre gratuite pour commencer',
           p: [
-            'Tout commence par un bilan comportemental initial, obligatoire, d’une durée d’1 h à 1 h 30. Il permet de comprendre votre chien et de choisir la formule adaptée.',
+            'Avant tout engagement, une rencontre préalable gratuite et sans engagement, de 25 minutes maximum, permet de faire connaissance et de parler de votre chien.',
           ],
         },
         {
-          h2: 'Sessions journée et packs',
+          h2: 'Le bilan comportemental',
           p: [
-            'Les sessions se déroulent à la journée : suivi et sociabilisation classique, ou accompagnement pour des besoins complexes et une réhabilitation lourde. Des packs de 5 ou 10 journées sont aussi proposés.',
+            'Le bilan comportemental dure 1 h 30. Il permet de comprendre votre chien et de choisir l’accompagnement adapté. Il peut se faire à votre domicile quand le problème concerne le quotidien à la maison.',
+          ],
+        },
+        {
+          h2: 'Des séances individuelles, en priorité à l’extérieur',
+          p: [
+            'Les séances d’éducation individuelles ont lieu en priorité à l’extérieur, dans des lieux sécurisés. Pour démarrer un accompagnement après le bilan, comptez au minimum 3 séances : des packs de 3, 5 et 8 séances sont proposés.',
           ],
         },
         { h2: 'Tarifs de l’éducation canine', price: 'training' },
       ],
       faq: [
-        { q: 'Le bilan comportemental est-il obligatoire ?', a: 'Oui. Il dure d’1 h à 1 h 30 et coûte {assessmentPrice}.' },
-        {
-          q: 'Le tarif dépend-il de la taille du chien ?',
-          a: 'Non. Les tarifs sont fixés uniquement selon la complexité du comportement, et non selon la taille ou le poids du chien.',
-        },
-        { q: 'Existe-t-il des packs ?', a: 'Oui : pack 5 journées ({pack5Price}) et pack 10 journées ({pack10Price}).' },
-        { q: 'L’éducation est-elle comprise dans la pension ou la crèche ?', a: 'Non, la [[pension|pension]] et la [[creche|crèche]] sont des gardes sans éducation.' },
-        { q: 'Comment commencer ?', a: 'Écrivez-nous sur WhatsApp en décrivant votre chien et ce qui vous préoccupe ; nous fixerons ensemble le bilan comportemental.' },
+        { q: 'La première rencontre est-elle payante ?', a: 'Non. La rencontre préalable est gratuite et sans engagement ; elle dure 25 minutes maximum.' },
+        { q: 'Combien coûte le bilan comportemental ?', a: 'Le bilan comportemental coûte {assessmentPrice} et dure 1 h 30.' },
+        { q: 'Combien de séances faut-il ?', a: 'Au minimum 3 séances pour démarrer un accompagnement après le bilan. Packs de 3 séances ({pack3Price}), 5 séances ({pack5Price}) ou 8 séances ({pack8Price}).' },
+        { q: 'Où ont lieu les séances ?', a: 'En priorité à l’extérieur, dans des lieux sécurisés. L’évaluation peut se faire à votre domicile quand le problème concerne le quotidien à la maison.' },
+        { q: 'Et après la fin des séances ?', a: 'Vous pouvez me recontacter à tout moment pour poser une question par message, gratuitement. Si votre chien a besoin d’une nouvelle analyse ou de reprendre des séances, nous le ferons ensemble.' },
+        { q: 'Proposez-vous une crèche éducative ?', a: 'Oui, sur devis, selon la situation. La [[creche|crèche canine]] classique, elle, est une garde de jour sans éducation.' },
+        { q: 'Comment commencer ?', a: 'Remplissez le questionnaire de pré-réservation en choisissant « Éducation » : il s’ouvre ensuite dans WhatsApp pour l’envoyer.' },
       ],
     },
   },
